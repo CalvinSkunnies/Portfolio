@@ -6,7 +6,7 @@
 <title>Projects — CALVINSKUNNIES</title>
 <meta name="theme-color" content="#04050a">
 <meta name="description" content="Projects and work by CalvinSkunnies — dashboards, automation, and web3 products.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2304050a'/><path d='M32 12l14 20-14 20L18 32z' fill='none' stroke='%23a78bfa' stroke-width='4' stroke-linejoin='round'/><circle cx='32' cy='32' r='4' fill='%23a78bfa'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -88,7 +88,7 @@ nav{position:sticky;top:0;z-index:100;padding:20px 0;backdrop-filter:blur(16px);
 .project-desc{color:var(--text-muted);font-size:14px;line-height:1.6;flex:1}
 .project-tags{display:flex;flex-wrap:wrap;gap:8px}
 .xp-tag{background:var(--accent-dim);border:1px solid rgba(167,139,250,.15);color:var(--accent-light);font-size:12px;font-weight:500;padding:5px 12px;border-radius:100px}
-.xp-tag.blue{background:var(--sky-dim);border-color:rgba(34,211,238,.15);color:var(--sky)}
+.xp-tag.blue{background:var(--surface-2);border-color:var(--border-subtle);color:var(--text-muted)}
 
 .back-row{margin-top:48px;display:flex;justify-content:center}
 
@@ -118,8 +118,12 @@ footer{max-width:1080px;margin:0 auto;padding:0 24px 40px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
+.mobile-toggle svg{width:20px;height:20px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.xp-tag,.project-index{font-variant-numeric:tabular-nums}
+
 /* ---------- AURORA (vanilla port of Componentry Aurora Flow, midnight) ---------- */
-#aurora{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.55}
+#aurora{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.42}
 .kinetic-word{display:inline-block;opacity:0;transform:translateY(16px);filter:blur(4px);transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s var(--ease)}
 .kinetic-on .kinetic-word{opacity:1;transform:translateY(0);filter:blur(0)}
 </style>
@@ -138,7 +142,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 24px 40px}
       <a href="projects.html" class="active">Projects</a>
       <a href="index.html#contact">Contact</a>
     </div>
-    <button class="mobile-toggle" id="menuBtn" aria-label="Menu">☰</button>
+    <button class="mobile-toggle" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16"/></svg></button>
   </div>
 </nav>
 
@@ -281,7 +285,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* mobile menu */
 const menuBtn=document.getElementById('menuBtn');const navLinks=document.getElementById('navLinks');
-menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open)});
 document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
 
 /* aurora background — vanilla port of Componentry Aurora Flow (midnight preset).
